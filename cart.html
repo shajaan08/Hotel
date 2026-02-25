@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cart & Orders - Savor Delights</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&family=Playfair+Display:wght@700&display=swap" rel="stylesheet">
+    <script src="script.js"></script>
+</head>
+<body>
+    <header>
+        <div class="container">
+            <h1>🍛 Indian Delights</h1>
+            <button class="mobile-menu-toggle">☰</button>
+            <nav>
+                <ul>
+                    <li><a href="index.html#home" class="nav-link">Home</a></li>
+                    <li><a href="index.html#menu" class="nav-link">Menu</a></li>
+                    <li><a href="index.html#about" class="nav-link">About</a></li>
+                    <li><a href="index.html#contact" class="nav-link">Contact</a></li>
+                    <li><a href="cart.php" class="nav-link">Cart</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <section id="cart" class="menu">
+        <div class="container">
+            <h2>Your Cart</h2>
+            <div id="cart-items" class="menu-items"></div>
+            <div id="cart-total" style="text-align: right; margin-top: 2rem;">
+                <h3>Total: <span id="total-amount">₹0</span></h3>
+            </div>
+            <div style="text-align: right; margin-top: 1rem;">
+                <button class="btn" id="proceed-to-checkout" disabled>Proceed to Checkout</button>
+            </div>
+        </div>
+    </section>
+
+    <section id="checkout" class="contact" style="display: none;">
+        <div class="container">
+            <h2>Checkout</h2>
+            <div class="contact-form">
+                <h3>Billing Information</h3>
+                <input type="text" placeholder="Full Name" required>
+                <input type="email" placeholder="Email Address" required>
+                <input type="tel" placeholder="Phone Number" required>
+                <textarea placeholder="Delivery Address" required></textarea>
+                
+                <h3>Payment Method</h3>
+                <div class="payment-methods">
+                    <label style="display: block; margin-bottom: 1rem;">
+                        <input type="radio" name="payment" value="card" checked> Credit/Debit Card
+                    </label>
+                    <div id="card-details">
+                        <input type="text" placeholder="Card Number" required>
+                        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem;">
+                            <input type="text" placeholder="MM/YY" required>
+                            <input type="text" placeholder="CVV" required>
+                        </div>
+                    </div>
+                    <label style="display: block; margin-bottom: 1rem;">
+                        <input type="radio" name="payment" value="upi"> UPI
+                    </label>
+                    <div id="upi-details" style="display: none;">
+                        <input type="text" placeholder="UPI ID" required>
+                    </div>
+                    <label style="display: block; margin-bottom: 1rem;">
+                        <input type="radio" name="payment" value="qr"> QR Code
+                    </label>
+                    <div id="qr-details" style="display: none;">
+                        <p>Scan the QR code below to complete payment:</p>
+                        <img src="qr.jpg" alt="Payment QR Code" style="max-width: 200px; margin: 1rem auto; display: block;">
+                    </div>
+                    <label style="display: block; margin-bottom: 1rem;">
+                        <input type="radio" name="payment" value="cod"> Cash on Delivery
+                    </label>
+                </div>
+                <button class="btn" id="place-order">Place Order</button>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="container">
+            <p>© 2025 Indian Delights. All rights reserved.</p>
+            <div class="social-links">
+                <a href="#"><i class="fab fa-facebook-f"></i></a>
+                <a href="#"><i class="fab fa-twitter"></i></a>
+                <a href="#"><i class="fab fa-instagram"></i></a>
+                <a href="#"><i class="fab fa-linkedin-in"></i></a>
+            </div>
+        </div>
+    </footer>
+
+    <script src="https://kit.fontawesome.com/your-fontawesome-kit.js"></script>
+    <script>
+        // Mobile menu toggle
+        const mobileMenuToggle = document.querySelector('.mobile-menu-toggle');
+        const nav = document.querySelector('nav');
+        mobileMenuToggle.addEventListener('click', () => {
+            nav.classList.toggle('active');
+        });
+
+        // Header scroll effect
+        window.addEventListener('scroll', () => {
+            const header = document.querySelector('header');
+            header.classList.toggle('scrolled', window.scrollY > 0);
+        });
+
+        // Cart functionality
+        const cartItemsContainer = document.getElementById('cart-items');
+        const totalAmountElement = document.getElementById('total-amount');
+        const checkoutButton = document.getElementById('proceed-to-checkout');
+        const checkoutSection = document.getElementById('checkout');
+        const cart = JSON.parse(localStorage.getItem('cart')) || [];
+
+        function renderCart() {
+            cartItemsContainer.innerHTML = '';
+            let total = 0;
+
+            cart.forEach((item, index) => {
+                const itemElement = document.createElement('div');
+                itemElement.className = 'menu-item';
+                itemElement.style = `--order: ${index + 1}`;
+                itemElement.innerHTML = `
+                    <h4>${item.name} <span>₹${item.price}</span></h4>
+                    <p>Quantity: 
+                        <button class="quantity-btn" onclick="updateQuantity(${index}, -1)">-</button>
+                        ${item.quantity}
+                        <button class="quantity-btn" onclick="updateQuantity(${index}, 1)">+</button>
+                    </p>
+                    <p>Subtotal: ₹${(item.price * item.quantity).toFixed(2)}</p>
+                    <button class="btn remove-item" onclick="removeItem(${index})">Remove</button>
+                `;
+                cartItemsContainer.appendChild(itemElement);
+                total += item.price * item.quantity;
+            });
+
+            totalAmountElement.textContent = `₹${total.toFixed(2)}`;
+            checkoutButton.disabled = cart.length === 0;
+        }
+
+        function updateQuantity(index, change) {
+            cart[index].quantity += change;
+            if (cart[index].quantity <= 0) {
+                cart.splice(index, 1);
+            }
+            localStorage.setItem('cart', JSON.stringify(cart));
+            renderCart();
+        }
+
+        function removeItem(index) {
+            cart.splice(index, 1);
+            localStorage.setItem('cart', JSON.stringify(cart));
+            renderCart();
+        }
+
+        checkoutButton.addEventListener('click', () => {
+            checkoutSection.style.display = 'block';
+            window.scrollTo({ top: checkoutSection.offsetTop, behavior: 'smooth' });
+        });
+
+        // Payment method toggle
+        const paymentMethods = document.querySelectorAll('input[name="payment"]');
+        const cardDetails = document.getElementById('card-details');
+        const upiDetails = document.getElementById('upi-details');
+        const qrDetails = document.getElementById('qr-details');
+
+        paymentMethods.forEach(method => {
+            method.addEventListener('change', () => {
+                cardDetails.style.display = method.value === 'card' ? 'block' : 'none';
+                upiDetails.style.display = method.value === 'upi' ? 'block' : 'none';
+                qrDetails.style.display = method.value === 'qr' ? 'block' : 'none';
+            });
+        });
+
+        // Place order
+        document.getElementById('place-order').addEventListener('click', () => {
+            alert('Order placed successfully!');
+            localStorage.removeItem('cart');
+            window.location.reload();
+        });
+
+        renderCart();
+    </script>
+</body>
+</html>

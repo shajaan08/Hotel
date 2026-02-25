@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Savor Delights - Authentic Indian Cuisine</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&family=Playfair+Display:wght@700&display=swap" rel="stylesheet">
+    <script src="script.js"> </script>
+</head>
+<body>
+    <header>
+        <div class="container">
+            <h1>🍛 Indian Delights</h1>
+            <button class="mobile-menu-toggle">☰</button>
+            <nav>
+                <ul>
+                    <li><a href="#home" class="nav-link">Home</a></li>
+                    <li><a href="#menu" class="nav-link">Menu</a></li>
+                    <li><a href="#about" class="nav-link">About</a></li>
+                    <li><a href="#contact" class="nav-link">Contact</a></li>
+                    <li><a href="cart.html" class="nav-link">Cart</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <section id="home" class="hero">
+        <div class="container">
+            <h2>Welcome to Indian Delights</h2>
+            <p>Embark on an authentic Indian culinary journey with over 20+ traditional dishes crafted with love.</p>
+            <a href="#menu" class="btn">Explore Our Menu</a>
+        </div>
+    </section>
+
+    <section id="menu" class="menu">
+        <div class="container">
+            <h2>Our Indian Menu</h2>
+            <div class="menu-category">
+                <h3>Starters</h3>
+                <div class="menu-items">
+                    <div class="menu-item" style="--order: 1">
+                        <img src=photos\PaneerTikka.jpg alt="Paneer Tikka">
+                        <h4>Paneer Tikka <span>₹299</span></h4>
+                        <p>Marinated paneer cubes grilled with spices and bell peppers.</p>
+                        <button class="btn add-to-cart" data-name="Paneer Tikka" data-price="299">Add to Cart</button>
+                    </div>
+                    <div class="menu-item" style="--order: 2">
+                        <img src=photos\chicken65.jpeg alt="Chicken 65">
+                        <h4>Chicken 65 <span>₹349</span></h4>
+                        <p>Spicy, deep-fried chicken bites with curry leaves and red chilies.</p>
+                        <button class="btn add-to-cart" data-name="Chicken 65" data-price="349">Add to Cart</button>
+                    </div>
+                    <div class="menu-item" style="--order: 3">
+                        <img src=photos\alootikki.jpg alt="Aloo Tikki">
+                        <h4>Aloo Tikki <span>₹199</span></h4>
+                        <p>Crispy potato patties served with mint chutney.</p>
+                        <button class="btn add-to-cart" data-name="Aloo Tikki" data-price="199">Add to Cart</button>
+                    </div>
+                    <div class="menu-item" style="--order: 4">
+                        <img src=photos\samosa.jpeg alt="Samosa">
+                        <h4>Samosa <span>₹149</span></h4>
+                        <p>Crispy pastry filled with spiced potatoes and peas.</p>
+                        <button class="btn add-to-cart" data-name="Samosa" data-price="149">Add to Cart</button>
+                    </div>
+                </div>
+            </div>
+            <div class="menu-category">
+                <h3>Main Courses</h3>
+                <div class="menu-items">
+                    <div class="menu-item" style="--order: 1">
+                        <img src=photos\butterchicken.jpeg alt="Butter Chicken">
+                        <h4>Butter Chicken <span>₹499</span></h4>
+                        <p>Creamy tomato-based curry with tender chicken pieces.</p>
+                        <button class="btn add-to-cart" data-name="Butter Chicken" data-price="499">Add to Cart</button>
+                    </div>
+                    <div class="menu-item" style="--order: 2">
+                        <img src=photos\paneerbuttermasala.jpeg alt="Paneer Butter Masala">
+                        <h4>Paneer Butter Masala <span>₹399</span></h4>
+                        <p>Paneer in a rich, buttery tomato sauce.</p>
+                        <button class="btn add-to-cart" data-name="Paneer Butter Masala" data-price="399">Add to Cart</button>
+                    </div>
+                    <div class="menu-item" style="--order: 3">
+                        <img src=photos\roganjosh.jpeg alt="Rogan Josh">
+                        <h4>Rogan Josh <span>₹549</span></h4>
+                        <p>Aromatic Kashmiri lamb curry with yogurt and spices.</p>
+                        <button class="btn add-to-cart" data-name="Rogan Josh" data-price="549">Add to Cart</button>
+                    </div>
+                    <div class="menu-item" style="--order: 4">
+                        <img src=photos\palakpaneer.jpg alt="Palak Paneer">
+                        <h4>Palak Paneer <span>₹349</span></h4>
+                        <p>Paneer cubes in a creamy spinach gravy.</p>
+                        <button class="btn add-to-cart" data-name="Palak Paneer" data-price="349">Add to Cart</button>
+                    </div>
+                    <div class="menu-item" style="--order: 5">
+                        <img src=photos\cholebhature.jpeg alt="Chole Bhature">
+                        <h4>Chole Bhature <span>₹299</span></h4>
+                        <p>Spiced chickpeas served with fluffy fried bread.</p>
+                        <button class="btn add-to-cart" data-name="Chole Bhature" data-price="299">Add to Cart</button>
+                    </div>
+                    <div class="menu-item" style="--order: 6">
+                        <img src=photos\muttonbiryani.jpg alt="Mutton Biryani">
+                        <h4>Mutton Biryani <span>₹599</span></h4>
+                        <p>Fragrant basmati rice with tender mutton and spices.</p>
+                        <button class="btn add-to-cart" data-name="Mutton Biryani" data-price="599">Add to Cart</button>
+                    </div>
+                </div>
+            </div>
+            <div class="menu-category">
+                <h3>Breads</h3>
+                <div class="menu-items">
+                    <div class="menu-item" style="--order: 1">
+                        <img src=photos\naan.jpeg alt="Butter Naan">
+                        <h4>Butter Naan <span>₹79</span></h4>
+                        <p>Soft tandoori bread brushed with butter.</p>
+                        <button class="btn add-to-cart" data-name="Butter Naan" data-price="79">Add to Cart</button>
+                    </div>
+                    <div class="menu-item" style="--order: 2">
+                        <img src=photos\garlicnaan.jpeg alt="Garlic Naan">
+                        <h4>Garlic Naan <span>₹99</span></h4>
+                        <p>Naan topped with fresh garlic and cilantro.</p>
+                        <button class="btn add-to-cart" data-name="Garlic Naan" data-price="99">Add to Cart</button>
+                    </div>
+                    <div class="menu-item" style="--order: 3">
+                        <img src=photos\alooparatha.jpeg alt="Aloo Paratha">
+                        <h4>Aloo Paratha <span>₹129</span></h4>
+                        <p>Whole wheat bread stuffed with spiced potatoes.</p>
+                        <button class="btn add-to-cart" data-name="Aloo Paratha" data-price="129">Add to Cart</button>
+                    </div>
+                    <div class="menu-item" style="--order: 4">
+                        <img src=photos\tandoorroti.jpeg alt="Tandoori Roti">
+                        <h4>Tandoori Roti <span>₹59</span></h4>
+                        <p>Whole wheat bread baked in a tandoor.</p>
+                        <button class="btn add-to-cart" data-name="Tandoori Roti" data-price="59">Add to Cart</button>
+                    </div>
+                </div>
+            </div>
+            <div class="menu-category">
+                <h3>Rice & Biryani</h3>
+                <div class="menu-items">
+                    <div class="menu-item" style="--order: 1">
+                        <img src=photos\chickenbiryani.jpeg alt="Chicken Biryani">
+                        <h4>Chicken Biryani <span>₹449</span></h4>
+                        <p>Aromatic rice layered with spiced chicken.</p>
+                        <button class="btn add-to-cart" data-name="Chicken Biryani" data-price="449">Add to Cart</button>
+                    </div>
+                    <div class="menu-item" style="--order: 2">
+                        <img src=photos\vegbiryani.jpg alt="Veg Biryani" height="200px" width="50px">
+                        <h4>Veg Biryani <span>₹349</span></h4>
+                        <p>Fragrant rice with mixed vegetables and spices.</p>
+                        <button class="btn add-to-cart" data-name="Veg Biryani" data-price="349">Add to Cart</button>
+                    </div>
+                    <div class="menu-item" style="--order: 3">
+                        <img src=photos\JeeraRice.jpg alt="Jeera Rice">
+                        <h4>Jeera Rice <span>₹199</span></h4>
+                        <p>Basmati rice tempered with cumin seeds.</p>
+                        <button class="btn add-to-cart" data-name="Jeera Rice" data-price="199">Add to Cart</button>
+                    </div>
+                    <div class="menu-item" style="--order: 4">
+                        <img src=photos\prawnbiryani.jpeg alt="Prawn Biryani">
+                        <h4>Prawn Biryani <span>₹599</span></h4>
+                        <p>Spiced prawns layered with fragrant basmati rice.</p>
+                        <button class="btn add-to-cart" data-name="Prawn Biryani" data-price="599">Add to Cart</button>
+                    </div>
+                </div>
+            </div>
+            <div class="menu-category">
+                <h3>Desserts</h3>
+                <div class="menu-items">
+                    <div class="menu-item" style="--order: 1">
+                        <img src=photos\gulabjamun.jpeg alt="Gulab Jamun">
+                        <h4>Gulab Jamun <span>₹149</span></h4>
+                        <p>Soft milk dumplings soaked in rose-flavored syrup.</p>
+                        <button class="btn add-to-cart" data-name="Gulab Jamun" data-price="149">Add to Cart</button>
+                    </div>
+                    <div class="menu-item" style="--order: 2">
+                        <img src=photos\rasmalai.jpeg alt="Rasmalai">
+                        <h4>Rasmalai <span>₹179</span></h4>
+                        <p>Spongy paneer balls in sweetened milk with saffron.</p>
+                        <button class="btn add-to-cart" data-name="Rasmalai" data-price="179">Add to Cart</button>
+                    </div>
+                    <div class="menu-item" style="--order: 3">
+                        <img src=photos\kheer.jpeg alt="Kheer">
+                        <h4>Kheer <span>₹129</span></h4>
+                        <p>Creamy rice pudding with cardamom and nuts.</p>
+                        <button class="btn add-to-cart" data-name="Kheer" data-price="129">Add to Cart</button>
+                    </div>
+                </div>
+            </div>
+            <div class="menu-category">
+                <h3>Drinks</h3>
+                <div class="menu-items">
+                    <div class="menu-item" style="--order: 1">
+                        <img src=photos\mangolassi.jpeg alt="Mango Lassi">
+                        <h4>Mango Lassi <span>₹149</span></h4>
+                        <p>Creamy yogurt drink blended with fresh mangoes.</p>
+                        <button class="btn add-to-cart" data-name="Mango Lassi" data-price="149">Add to Cart</button>
+                    </div>
+                    <div class="menu-item" style="--order: 2">
+                        <img src=photos\masalachai.jpeg alt="Masala Chai">
+                        <h4>Masala Chai <span>₹99</span></h4>
+                        <p>Spiced tea with cardamom, ginger, and cloves.</p>
+                        <button class="btn add-to-cart" data-name="Masala Chai" data-price="99">Add to Cart</button>
+                    </div>
+                    <div class="menu-item" style="--order: 3">
+                        <img src=photos\nimbupani.jpeg alt="Nimbu Pani">
+                        <h4>Nimbu Pani <span>₹79</span></h4>
+                        <p>Refreshing lemon drink with a hint of mint.</p>
+                        <button class="btn add-to-cart" data-name="Nimbu Pani" data-price="79">Add to Cart</button>
+                    </div>
+                    <div class="menu-item" style="--order: 4">
+                        <img src=photos\thandai.jpeg alt="Thandai">
+                        <h4>Thandai <span>₹159</span></h4>
+                        <p>Traditional spiced milk drink with almonds and saffron.</p>
+                        <button class="btn add-to-cart" data-name="Thandai" data-price="159">Add to Cart</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="about" class="about">
+        <div class="container">
+            <h2>About Us</h2>
+            <p>Indian Delights is a family-owned restaurant celebrating the rich flavors of India. Our menu showcases authentic dishes crafted with fresh ingredients and traditional spices.</p>
+        </div>
+    </section>
+
+    <section id="contact" class="contact">
+        <div class="container">
+            <h2>Contact Us</h2>
+            <address>
+                <p>Email: <a href="mailto:info@Indiandelights.com">info@Indiandelights.com</a></p>
+                <p>Phone: <a href="tel:+91 9890045237">(+91) 9890045237</a></p>
+                <p>Address: Hatte Nagar Latur</p>
+            </address>
+            <div class="contact-form">
+                <input type="text" placeholder="Your Name" required>
+                <input type="email" placeholder="Your Email" required>
+                <textarea placeholder="Your Message" required></textarea>
+                <button class="btn" type="submit">Send Message</button>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="container">
+            <p>© 2025 Indian Delights. All rights reserved.</p>
+            <div class="social-links">
+                <a href="#" aria-label="Facebook"> <i class="fab fa-facebook-f"></i></a>
+                <a href="#" aria-label="Instagram"> <i class="fab fa-instagram"></i></a>
+                <a href="#" aria-label="Twitter"> <i class="fab fa-twitter"></i></a>
+                <a href="#" aria-label="YouTube"> <i class="fab fa-youtube"></i></a>
+            </div>
+        </div>
+    </footer>
+
+    <script src="https://kit.fontawesome.com/your-fontawesome-kit.js"></script>
+    <script>
+        // Mobile menu toggle
+        const mobileMenuToggle = document.querySelector('.mobile-menu-toggle');
+        const nav = document.querySelector('nav');
+        mobileMenuToggle.addEventListener('click', () => {
+            nav.classList.toggle('active');
+        });
+
+        // Header scroll effect
+        window.addEventListener('scroll', () => {
+            const header = document.querySelector('header');
+            header.classList.toggle('scrolled', window.scrollY > 0);
+        });
+
+        // Cart functionality
+        const cart = JSON.parse(localStorage.getItem('cart')) || [];
+        const addToCartButtons = document.querySelectorAll('.add-to-cart');
+
+        addToCartButtons.forEach(button => {
+            button.addEventListener('click', () => {
+                const name = button.getAttribute('data-name');
+                const price = parseFloat(button.getAttribute('data-price'));
+                const item = { name, price, quantity: 1 };
+
+                const existingItem = cart.find(cartItem => cartItem.name === name);
+                if (existingItem) {
+                    existingItem.quantity += 1;
+                } else {
+                    cart.push(item);
+                }
+
+                localStorage.setItem('cart', JSON.stringify(cart));
+                alert(`${name} added to cart!`);
+            });
+        });
+    </script>
+</body>
+</html>
